@@ -1,4 +1,5 @@
 valid_coins = ["1p", "2p", "5p", "10p", "20p", "50p", "£1", "£2"]
+
 coins = {
         #type: [coin value(...p), bag value(...p), bag weight(...g) coin weight(...g)]
         "1p" : {"coin_value": 1, "bag_value": 1.00, "bag_weight": 356, "coin_weight": 3.65}, 
@@ -108,7 +109,7 @@ while repeat == True:
             names[volunteer]["value"] = float((names[volunteer]["value"])) + coins[coin_type]["bag_value"]
             print(incorrect_bags + int(names[volunteer]["incorrect_bags"]))
             print(names[volunteer]["bags_checked"] + bags_checked)
-            names[volunteer]["accuracy"] = ((names[volunteer]["bags_checked"] - names[volunteer]["incorrect_bags"]) / names[volunteer]["bags_checked"]) * 100
+            names[volunteer]["accuracy"] = round((((names[volunteer]["bags_checked"] - names[volunteer]["incorrect_bags"]) / names[volunteer]["bags_checked"]) * 100), 2)
             
 
             print(names)
@@ -124,7 +125,7 @@ while repeat == True:
             names[volunteer]["bags_checked"] = bags_checked
             names[volunteer]["incorrect_bags"] = incorrect_bags
             names[volunteer]["value"] = coins[coin_type]["bag_value"]
-            names[volunteer]["accuracy"] = ((bags_checked - incorrect_bags) / bags_checked) * 100
+            names[volunteer]["accuracy"] = round((((bags_checked - incorrect_bags) / bags_checked) * 100), 2)
 
             f = open("CoinCount.txt", "w")
             for name in names:
@@ -138,8 +139,12 @@ while repeat == True:
     elif choice == "2":
         print(f"\n{"-" * 10}\nVolunteers\n{"-" * 10}\n")
         print("Name, Bags checked, Incorrect bags, Total bag value, Accuracy")
+
         for name in names:
+            sorted_names += name
             print(f"{name}, {names[name]["bags_checked"]}, {names[name]["incorrect_bags"]}, £{names[name]["value"]}, {names[name]["accuracy"]}%")
+
+
 
         choice = input("do you want to input coins [1], view list [2] or stop [3]: ") 
         
