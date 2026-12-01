@@ -28,7 +28,7 @@ def add_remove_coins(): # Tells user how many coins to add/ remove if weight is 
         print(f"remove {coins_remove} coins")
 
 
-def choice(): # 
+def choice(): # gives user 3 options: input coins, view list, stop
     choice = input("Do you want to input coins [1], view list [2] or stop [3]: ") 
     
     while len(choice) != 1 or choice not in "123":
@@ -38,7 +38,7 @@ def choice(): #
     return choice
 
 
-#reading text file, storing in dict
+# reading text file, storing in dict
 try:
     f = open("CoinCount.txt", "r")
     lines = f.readlines()
@@ -60,9 +60,6 @@ try:
                            }
 
 
-
-    
-
 except:
     f = open("CoinCount.txt", "w")
     f.close()
@@ -77,10 +74,7 @@ except:
 
 
 user_choice = choice()
-
-
-
-repeat = True
+repeat = True # controls the 
 
 if user_choice == "3":
     repeat = False
@@ -155,5 +149,3 @@ while repeat == True:
         
     if user_choice == "3":
         repeat = False
-
-
