@@ -1,7 +1,7 @@
 valid_coins = ["1p", "2p", "5p", "10p", "20p", "50p", "£1", "£2"]
 
 coins = {
-        #type: [coin value(...p), bag value(...p), bag weight(...g) coin weight(...g)]
+        # type: [coin value(...p), bag value(...p), bag weight(...g) coin weight(...g)]
         "1p" : {"coin_value": 1, "bag_value": 1.00, "bag_weight": 356, "coin_weight": 3.65}, 
         "2p" : {"coin_value": 2, "bag_value": 1.00, "bag_weight": 356, "coin_weight": 7.12}, 
         "5p" : {"coin_value": 5, "bag_value": 5.00, "bag_weight": 325, "coin_weight": 3.25},
@@ -13,7 +13,7 @@ coins = {
         }
 
 
-def add_remove_coins(): #Tells user how many coins to add/ remove if weight is mismatched
+def add_remove_coins(): # Tells user how many coins to add/ remove if weight is mismatched
     if weight < coins[coin_type]["bag_weight"]:
         bag_weight = coins[coin_type]["bag_weight"]
         difference = bag_weight - weight
@@ -26,6 +26,17 @@ def add_remove_coins(): #Tells user how many coins to add/ remove if weight is m
 
         coins_remove = difference // coins[coin_type]["coin_weight"]
         print(f"remove {coins_remove} coins")
+
+
+def choice(): # 
+    choice = input("Do you want to input coins [1], view list [2] or stop [3]: ") 
+    
+    while len(choice) != 1 or choice not in "123":
+        print("Not a valid choice")
+        choice = input("Do you want to input coins [1], view list [2] or stop [3]: ")
+
+    return choice
+
 
 #reading text file, storing in dict
 try:
@@ -65,14 +76,17 @@ except:
         }
 
 
-choice = input("do you want to input coins [1], view list [2] or stop [3]: ")    
+user_choice = choice()
+
+
+
 repeat = True
 
-if choice == "3":
+if user_choice == "3":
     repeat = False
 
 while repeat == True:
-    if choice == "1": #input coins and weight 
+    if user_choice == "1": #input coins and weight 
         bags_checked = 0
         incorrect_bags = 0
 
@@ -126,10 +140,9 @@ while repeat == True:
             
             f.close()
 
-        choice = input("do you want to input coins [1], view list [2] or stop [3]: ") 
+        user_choice = choice()
 
-
-    elif choice == "2":
+    elif user_choice == "2":
         print(f"\n{"-" * 10}\nVolunteers\n{"-" * 10}\n")
         print("Name, Bags checked, Incorrect bags, Total bag value, Accuracy")
 
@@ -138,9 +151,9 @@ while repeat == True:
 
 
 
-        choice = input("do you want to input coins [1], view list [2] or stop [3]: ") 
+        user_choice = choice()
         
-        
-    if choice == "3":
+    if user_choice == "3":
         repeat = False
-  
+
+
