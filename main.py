@@ -32,7 +32,6 @@ try:
     f = open("CoinCount.txt", "r")
     lines = f.readlines()
     f.close()
-    print(lines)
     names = {
         #name = bags checked,
                 # incorrect bags, 
@@ -49,7 +48,6 @@ try:
                            "accuracy": parts[4].strip()
                            }
 
-    print(names)
 
 
     
@@ -107,13 +105,8 @@ while repeat == True:
             names[volunteer]["bags_checked"] = int(names[volunteer]["bags_checked"]) + bags_checked
             names[volunteer]["incorrect_bags"] = int(names[volunteer]["incorrect_bags"]) + incorrect_bags
             names[volunteer]["value"] = float((names[volunteer]["value"])) + coins[coin_type]["bag_value"]
-            print(incorrect_bags + int(names[volunteer]["incorrect_bags"]))
-            print(names[volunteer]["bags_checked"] + bags_checked)
             names[volunteer]["accuracy"] = round((((names[volunteer]["bags_checked"] - names[volunteer]["incorrect_bags"]) / names[volunteer]["bags_checked"]) * 100), 2)
             
-
-            print(names)
-
             f = open("CoinCount.txt", "w")
             for name in names:
                 f.write(f"{name}, {names[name]["bags_checked"]}, {names[name]["incorrect_bags"]}, {names[name]["value"]}, {names[name]["accuracy"]}\n")
@@ -141,7 +134,6 @@ while repeat == True:
         print("Name, Bags checked, Incorrect bags, Total bag value, Accuracy")
 
         for name in names:
-            sorted_names += name
             print(f"{name}, {names[name]["bags_checked"]}, {names[name]["incorrect_bags"]}, £{names[name]["value"]}, {names[name]["accuracy"]}%")
 
 
