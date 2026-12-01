@@ -74,7 +74,7 @@ except:
 
 
 user_choice = choice()
-repeat = True # controls the 
+repeat = True
 
 if user_choice == "3":
     repeat = False
