@@ -87,16 +87,26 @@ while repeat == True:
         print(f"Valid coins: {valid_coins}")
 
         volunteer = input("Enter name: ").title()
+
+        while volunteer == "":
+            print("Name cannot be empty.")
+            volunteer = input("Enter name: ").title()
+        
         coin_type = input("Enter type of coin: ")
 
         while coin_type not in valid_coins:
             print("Not a valid coin.")
             coin_type = input("Enter type of coin: ")
 
-        while True: #weight validation
+        while True: # weight validation
             try:
                 weight = float(input("Enter weight of bag in grams: "))
-                break
+
+                if weight == 0:
+                    print("Weight cannot be 0")
+                else:
+                    break
+                
             except:
                 print("Not a valid float")
 
