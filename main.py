@@ -44,10 +44,12 @@ try:
     lines = f.readlines()
     f.close()
     names = {
-        #name = bags checked,
-                # incorrect bags, 
-                # value, 
-                # accuracy
+        #name = {
+                # bags checked: int,
+                # incorrect bags: int, 
+                # value: float, 
+                # accuracy: float
+                # }
         }
 
     for line in lines:
@@ -65,10 +67,10 @@ except:
     f.close()
     names = {
         #name = {
-                # bags checked,
-                # incorrect bags, 
-                # value, 
-                # accuracy
+                # bags checked: int,
+                # incorrect bags: int, 
+                # value: float, 
+                # accuracy: float
                 # }
         }
 
@@ -106,7 +108,7 @@ while repeat == True:
                     print("Weight cannot be 0")
                 else:
                     break
-                
+
             except:
                 print("Not a valid float")
 
