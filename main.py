@@ -76,14 +76,12 @@ try:
     lines = f.readlines()
     f.close()
     names = {
-        '''
-        name = {
-                bags checked: int,
-                incorrect bags: int,
-                value: float,
-                accuracy: float
-                }
-        '''
+        # name = {
+                # bags checked: int,
+                # incorrect bags: int,
+                # value: float,
+                # accuracy: float
+                # }
         }
 
     for line in lines:
@@ -100,14 +98,12 @@ except FileNotFoundError:
     f = open("CoinCount.txt", "w")
     f.close()
     names = {
-        '''
-        name = {
-                bags checked: int,
-                incorrect bags: int,
-                value: float,
-                accuracy: float
-                }
-        '''
+        # name = {
+                # bags checked: int,
+                # incorrect bags: int,
+                # value: float,
+                # accuracy: float
+                # }
         }
 
 
